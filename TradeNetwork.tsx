@@ -1,0 +1,7 @@
+import React,{useState} from 'react';
+import {View,Text,TextInput,TouchableOpacity,StyleSheet,ScrollView} from 'react-native';
+export default function TradeNetwork(){
+ const [tab,setTab]=useState('Keşfet'); const [query,setQuery]=useState('');
+ return <ScrollView contentContainerStyle={s.wrap}><Text style={s.title}>TİCARET AĞI</Text><Text style={s.sub}>Usta bul • Firma bul • Fiyat al • Mesajlaş</Text><View style={s.tabs}>{['Keşfet','Mesajlar','Taleplerim','Profilim'].map(x=><TouchableOpacity key={x} onPress={()=>setTab(x)} style={[s.tab,tab===x&&s.active]}><Text style={s.white}>{x}</Text></TouchableOpacity>)}</View><TextInput value={query} onChangeText={setQuery} placeholder="Hizmet veya firma ara" style={s.input}/><View style={s.panel}><Text style={s.panelTitle}>{tab}</Text><Text style={s.sub}>Ticaret Ağı çevrimiçi firma, mesaj ve teklif özellikleri için Supabase bağlantısı bekliyor. Bu sürümde kişisel veriler otomatik paylaşılmaz.</Text></View></ScrollView>;
+}
+const s=StyleSheet.create({wrap:{gap:12,padding:12},title:{fontSize:24,fontWeight:'900',color:'#fff'},sub:{fontSize:12,color:'#B9CDE0',lineHeight:18},tabs:{flexDirection:'row',flexWrap:'wrap',gap:6},tab:{padding:10,backgroundColor:'#173B5E',borderRadius:10},active:{backgroundColor:'#087D92'},white:{color:'#fff',fontWeight:'800'},input:{backgroundColor:'#fff',padding:12,borderRadius:10,color:'#17324F'},panel:{backgroundColor:'#173B5E',padding:14,borderRadius:12},panelTitle:{color:'#fff',fontWeight:'900',fontSize:16}});

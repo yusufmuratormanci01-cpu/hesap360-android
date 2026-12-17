@@ -1,0 +1,15 @@
+import React,{useState} from 'react';
+import {View,Text,TouchableOpacity,StyleSheet,Alert,ActivityIndicator,ScrollView} from 'react-native';
+import {CameraView,useCameraPermissions} from 'expo-camera';
+import * as DocumentPicker from 'expo-document-picker';
+import TextRecognition from '@react-native-ml-kit/text-recognition';
+type Props={onRecognized:(text:string)=>void;onCancel:()=>void};
+export default function InvoiceScanner({onRecognized,onCancel}:Props){
+ const [permission,requestPermission]=useCameraPermissions(); const [camera,setCamera]=useState<any>(null); const [busy,setBusy]=useState(false);
+ const recognize=async(uri:string)=>{setBusy(true);try{const result=await TextRecognition.recognize(uri);const text=result?.text||'';if(!text.trim())throw new Error('Belgede okunabilir metin bulunamadı.');onRecognized(text);}catch(e:any){Alert.alert('Metin okunamadı',e?.message||'Daha net bir fotoğraf deneyin.');}finally{setBusy(false);}};
+ const pickImage=async()=>{const result=await DocumentPicker.getDocumentAsync({type:['image/jpeg','image/png','image/webp'],copyToCacheDirectory:true});if(!result.canceled&&result.assets?.[0]?.uri)await recognize(result.assets[0].uri);};
+ if(!permission)return <View><Text>Kamera izni kontrol ediliyor…</Text></View>;
+ if(!permission.granted)return <View style={s.wrap}><Text>Fatura fotoğrafı için kamera izni gerekli.</Text><TouchableOpacity style={s.btn} onPress={requestPermission}><Text style={s.white}>Kamera izni ver</Text></TouchableOpacity><TouchableOpacity onPress={onCancel}><Text>Vazgeç</Text></TouchableOpacity></View>;
+ return <ScrollView contentContainerStyle={s.wrap}><Text style={s.title}>Fatura / fiş tarama</Text><Text>OCR metni taslak olarak çıkarır; kaydetmeden önce kontrol et.</Text><View style={s.camera}><CameraView ref={setCamera} style={StyleSheet.absoluteFill} facing="back"/></View><TouchableOpacity disabled={busy} style={s.btn} onPress={async()=>{try{const photo=await camera?.takePictureAsync({quality:.85});if(photo?.uri)await recognize(photo.uri);}catch(e:any){Alert.alert('Kamera hatası',e?.message||'Fotoğraf çekilemedi.');}}}>{busy?<ActivityIndicator color="#fff"/>:<Text style={s.white}>Fotoğraf çek ve metni oku</Text>}</TouchableOpacity><TouchableOpacity disabled={busy} style={s.secondary} onPress={pickImage}><Text>Galeriden belge görseli seç</Text></TouchableOpacity><TouchableOpacity onPress={onCancel}><Text>Geri dön</Text></TouchableOpacity></ScrollView>;
+}
+const s=StyleSheet.create({wrap:{gap:12,paddingBottom:20},title:{fontSize:23,fontWeight:'900',color:'#17324F'},camera:{height:350,overflow:'hidden',borderRadius:18,backgroundColor:'#111'},btn:{backgroundColor:'#1767A5',padding:15,borderRadius:12,alignItems:'center'},white:{color:'#fff',fontWeight:'800'},secondary:{backgroundColor:'#E8EEF5',padding:14,borderRadius:12,alignItems:'center'}});

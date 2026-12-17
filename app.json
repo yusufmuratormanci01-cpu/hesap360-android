@@ -1,22 +1,9 @@
 {
-  "expo": {
-    "name": "HESAP360",
-    "slug": "hesap360-esnaf",
-    "version": "1.24.4",
-    "orientation": "portrait",
-    "userInterfaceStyle": "dark",
-    "newArchEnabled": true,
-    "splash": {"backgroundColor": "#0B1C2D"},
-    "android": {
-      "package": "com.hesap360.esnaf",
-      "versionCode": 24,
-      "adaptiveIcon": {"backgroundColor": "#123B68"}
-    },
-    "plugins": [
-      ["expo-sqlite", {"enableFTS": true}],
-      ["expo-camera", {"cameraPermission": "HESAP360 barkod ve fatura taramak için kamerayı kullanır.", "barcodeScannerEnabled": true}],
-      "expo-secure-store"
-    ],
-    "androidNavigationBar": {"backgroundColor": "#071B30", "barStyle": "light-content", "enforceContrast": false, "visible": "visible"}
-  }
+ "expo":{
+  "name":"HESAP360","slug":"hesap360-esnaf","version":"1.24.4",
+  "orientation":"portrait","userInterfaceStyle":"dark","newArchEnabled":true,
+  "android":{"package":"com.hesap360.esnaf","versionCode":24,"adaptiveIcon":{"backgroundColor":"#123B68"}},
+  "plugins":[["expo-sqlite",{"enableFTS":true}],["expo-camera",{"cameraPermission":"HESAP360 barkod ve fatura taramak için kamerayı kullanır.","barcodeScannerEnabled":true}],"expo-secure-store"],
+  "androidNavigationBar":{"backgroundColor":"#071B30","barStyle":"light-content","enforceContrast":false,"visible":"visible"}
+ }
 }
